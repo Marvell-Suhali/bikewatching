@@ -1,0 +1,69 @@
+#map {
+  width: 100%;
+  height: 70vh;
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.15);
+}
+
+#map svg {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#map circle,
+.legend > div {
+  --color-departures: steelblue;
+  --color-arrivals: darkorange;
+  --color: color-mix(
+    in oklch,
+    var(--color-departures) calc(100% * var(--departure-ratio)),
+    var(--color-arrivals)
+  );
+}
+
+#map circle {
+  fill: var(--color);
+  stroke: white;
+  stroke-width: 1;
+  opacity: 0.8;
+  pointer-events: all;
+  cursor: pointer;
+}
+
+#map circle:hover {
+  stroke: black;
+  stroke-width: 2;
+  opacity: 1;
+}
+
+.legend {
+  display: flex;
+  gap: 1px;
+  margin-block: 1em;
+  font-size: 0.9em;
+}
+
+.legend > div {
+  flex: 1;
+  background: var(--color);
+  color: white;
+  padding: 0.5em 1em;
+}
+
+.legend > div:nth-child(1) {
+  text-align: left;
+}
+
+.legend > div:nth-child(2) {
+  text-align: center;
+}
+
+.legend > div:nth-child(3) {
+  text-align: right;
+}
